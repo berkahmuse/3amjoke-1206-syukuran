@@ -17,6 +17,8 @@ LINE = (
 def main() -> None:
     assert 1 <= len(LINE) <= 140
     assert LINE.strip()
+    assert "\n" not in LINE and "\r" not in LINE
+    LINE.encode("utf-8")  # gate reads UTF-8; fail here, not at grading
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE)
